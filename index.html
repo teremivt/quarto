@@ -96,12 +96,6 @@ button:disabled{ opacity:.4; cursor:default; }
 .wait-note{ padding:.5rem 0; font-size:.875rem; color:var(--dim); margin:0; }
 
 .place-note{ margin:0 0 .5rem; font-size:.875rem; font-weight:700; }
-.place-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:.375rem; width:100%; max-width:16rem; margin-inline:auto; }
-@media (min-width:900px){ .place-grid{ grid-template-columns:repeat(8,1fr); max-width:36rem; } }
-.place-cell{
-  border:1px solid var(--border); border-radius:.375rem; background:var(--surface);
-  padding:.5rem .1rem; font-size:10px; font-weight:700; line-height:1.25; min-height:2.25rem;
-}
 .dim-note{ margin:0; padding:.25rem 0; font-size:.875rem; color:var(--dim); }
 
 .claim-row{ display:flex; align-items:flex-end; justify-content:flex-end; gap:.75rem; padding-top:.5rem; flex:none; }
@@ -185,7 +179,6 @@ button:disabled{ opacity:.4; cursor:default; }
             <p class="place-note" id="claim-only-note" hidden>盤がいっぱいだよ。クアルトがそろっていたら右下の「クアルト！」ボタンで申告してね</p>
             <div id="place-area" hidden>
               <p class="place-note" id="place-note"></p>
-              <div class="place-grid" id="place-grid"></div>
             </div>
             <p class="dim-note" id="watch-note" hidden></p>
             <div class="btn-row" style="padding-top:.5rem">
@@ -1041,17 +1034,7 @@ function render(){
     $("claim-only-note").hidden = !claimOnly;
     $("place-area").hidden = !isMyPlace;
     if (isMyPlace){
-      $("place-note").textContent = "「" + (G.hand !== null ? pieceLabel(G.hand) : "") + "」を置くマスを選んでね（3D盤のマスをタップでもOK）";
-      var grid = "";
-      G.board.forEach(function(pid, cell){
-        var label = (pid !== null && pid !== undefined) ? shortLabel(pid) : "空き";
-        var aria = (pid !== null && pid !== undefined)
-          ? (Math.floor(cell / 4) + 1) + "行" + (cell % 4 + 1) + "列は埋まってる"
-          : (Math.floor(cell / 4) + 1) + "行" + (cell % 4 + 1) + "列に置く";
-        grid += '<button type="button" class="place-cell" data-cell="' + cell + '" aria-label="' + aria + '"' +
-          ((pid !== null && pid !== undefined) ? " disabled" : "") + ">" + label + "</button>";
-      });
-      $("place-grid").innerHTML = grid;
+      $("place-note").textContent = "置くマスを、3D盤でタップしてね";
     }
     var wn = $("watch-note");
     if (!isMyPick && !isMyPlace && !claimOnly){
@@ -1089,10 +1072,6 @@ $("btn-rematch").addEventListener("click", function(){ doStart(G.vsCpu); });
 $("btn-claim").addEventListener("click", doClaim);
 $("btn-abort").addEventListener("click", doBackToLobby);
 $("btn-lobby2").addEventListener("click", doBackToLobby);
-$("place-grid").addEventListener("click", function(e){
-  var b = e.target.closest ? e.target.closest("[data-cell]") : null;
-  if (b && !b.disabled) doPlace(parseInt(b.getAttribute("data-cell"), 10));
-});
 $("btn-rules").addEventListener("click", function(){
   var box = $("rules-box"), open = box.hidden;
   box.hidden = !open; $("btn-rules").setAttribute("aria-expanded", String(open));
