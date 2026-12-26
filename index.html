@@ -37,25 +37,31 @@ button, [role="button"], select, summary, input:not([type="checkbox"],[type="rad
 button:disabled{ opacity:.4; cursor:default; }
 
 #app{ display:flex; flex-direction:column; height:100dvh; padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
-#stage{ position:relative; flex:1 1 auto; min-height:0; overflow:hidden; background:#1b1917; }
+#stage{ position:relative; flex:1 1 auto; min-height:0; overflow:hidden; background:#241610; }
 #gl{ position:absolute; inset:0; }
 #gl canvas{ display:block; width:100%; height:100%; touch-action:none; }
 #gl-error{ position:absolute; inset-inline:0; top:.5rem; text-align:center; font-size:.875rem; color:#fca5a5; pointer-events:none; }
 
 .hud-top{ position:absolute; inset-inline:0; top:0; padding:.5rem .75rem 0; pointer-events:none; }
-.hud-row{ display:flex; align-items:flex-start; gap:.5rem; }
+.hud-row{ display:flex; align-items:flex-start; gap:.5rem; flex-wrap:wrap; }
 .status-card{
-  pointer-events:auto; min-width:0; max-width:78%;
+  pointer-events:auto; min-width:min(14rem, 100%); max-width:78%; flex:1 1 14rem;
   border:1px solid var(--border); border-radius:.75rem; background:var(--hud);
   padding:.5rem .75rem;
 }
 #status-text{ margin:0; font-size:1rem; font-weight:700; line-height:1.35; }
 #players-line{ display:flex; flex-wrap:wrap; gap:.15rem .75rem; padding-top:.15rem; font-size:.875rem; color:var(--dim); }
 #players-line .me{ font-weight:700; color:var(--accent); }
+#config-line{ padding-top:.15rem; font-size:.75rem; line-height:1.4; color:var(--dim); }
 #net-line{ display:flex; align-items:center; gap:.35rem; padding-top:.15rem; font-size:.75rem; color:var(--dim); }
 .dot{ width:.55rem; height:.55rem; border-radius:999px; background:#a8a29e; flex:none; }
 .dot.on{ background:#22c55e; } .dot.wait{ background:#eab308; }
-.hud-btns{ pointer-events:auto; margin-left:auto; display:flex; gap:.5rem; flex:none; }
+.hud-btns{ pointer-events:auto; margin-left:auto; display:flex; gap:.5rem; flex-wrap:wrap; justify-content:flex-end; }
+@media (max-width:560px){
+  .status-card{ max-width:100%; }
+  .hud-btns{ margin-left:0; justify-content:flex-start; }
+  .hud-btn{ padding:.25rem .5rem; font-size:.8rem; }
+}
 .hud-btn{
   border:1px solid var(--border); background:var(--surface); border-radius:.5rem;
   padding:.25rem .75rem; font-size:.875rem; font-weight:700; white-space:nowrap;
@@ -98,11 +104,24 @@ button:disabled{ opacity:.4; cursor:default; }
 .place-note{ margin:0 0 .5rem; font-size:.875rem; font-weight:700; }
 .dim-note{ margin:0; padding:.25rem 0; font-size:.875rem; color:var(--dim); }
 
-.claim-row{ display:flex; align-items:flex-end; justify-content:flex-end; gap:.75rem; padding-top:.5rem; flex:none; }
-.claim-hint{ margin:0; padding-bottom:.25rem; text-align:right; font-size:.75rem; color:var(--dim); }
+.panel-wrap.game-on{ padding-bottom:4.75rem; }
 #btn-claim{
-  flex:none; border:none; border-radius:.75rem; background:var(--accent); color:var(--on-accent);
+  position:absolute; right:.75rem; bottom:.75rem; z-index:6;
+  border:none; border-radius:.75rem; background:var(--accent); color:var(--on-accent);
   padding:.6rem 1.5rem; font-size:1.25rem; font-weight:900; letter-spacing:.1em;
+  box-shadow:0 4px 14px rgb(0 0 0 / .35);
+}
+#btn-undo{
+  position:absolute; right:.75rem; bottom:4.45rem; z-index:6;
+  border:1px solid var(--border); border-radius:.75rem; background:var(--surface); color:var(--text);
+  padding:.55rem 1.25rem; font-size:1rem; font-weight:700;
+  box-shadow:0 4px 14px rgb(0 0 0 / .25);
+}
+.corner-btn{
+  position:absolute; left:.75rem; bottom:.75rem; z-index:6;
+  border:1px solid var(--border); border-radius:.5rem; background:var(--surface);
+  padding:.5rem 1rem; font-size:.875rem;
+  box-shadow:0 4px 14px rgb(0 0 0 / .25);
 }
 .result-text{ margin:0 0 .5rem; font-size:1.125rem; font-weight:700; }
 
@@ -117,6 +136,54 @@ button:disabled{ opacity:.4; cursor:default; }
 .info-box ul{ margin:0; padding:0; list-style:none; }
 .info-box li{ padding:.15rem 0; }
 .info-box .log-empty{ color:var(--dim); }
+
+.mode-area{ margin-top:.75rem; border-top:1px solid var(--border); padding-top:.75rem; }
+.mode-area .mode-label{ margin:0 0 .5rem; font-size:.875rem; font-weight:700; }
+.mode-row{ display:flex; flex-wrap:wrap; gap:.5rem; }
+.mode-btn{
+  border:1px solid var(--border); border-radius:.5rem; background:none;
+  padding:.5rem .9rem; font-size:.875rem; font-weight:700;
+}
+.mode-btn.selected{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+.mode-note{ margin:.5rem 0 0; font-size:.875rem; color:var(--dim); line-height:1.5; }
+.custom-area{ margin-top:.5rem; }
+.custom-area .custom-label{ margin:0 0 .5rem; font-size:.875rem; color:var(--dim); }
+.genre-row{ display:flex; flex-wrap:wrap; gap:.5rem; }
+.genre-chip{
+  border:1px solid var(--border); border-radius:999px; background:none;
+  padding:.35rem .85rem; font-size:.875rem; font-weight:700; min-height:2.25rem;
+}
+.genre-chip.selected{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+.custom-count{ margin:.5rem 0 0; font-size:.875rem; color:var(--dim); }
+.custom-count.warn{ color:var(--danger); font-weight:700; }
+
+#genre-box{
+  position:absolute; top:4.25rem; right:.75rem; z-index:7; width:min(22rem, calc(100vw - 1.5rem));
+  max-height:62%; overflow-y:auto;
+  border:1px solid var(--border); border-radius:.75rem; background:var(--hud);
+  padding:.75rem; font-size:.875rem; line-height:1.55;
+}
+#genre-box h2{ margin:0 0 .25rem; font-size:1rem; }
+#genre-box .genre-head-row{ display:flex; align-items:flex-start; gap:.5rem; }
+#genre-box .genre-head-row h2{ flex:1 1 auto; }
+#btn-genres-close{
+  flex:none; border:1px solid var(--border); border-radius:.5rem; background:var(--surface);
+  padding:.15rem .7rem; font-size:.8rem; font-weight:700; min-height:2rem;
+}
+#genre-box .genre-note{ margin:0 0 .5rem; color:var(--dim); font-size:.8rem; line-height:1.5; }
+#genre-box ul{ margin:0; padding:0; list-style:none; }
+#genre-box li{ padding:.5rem 0; border-top:1px solid var(--border); }
+#genre-box li:first-child{ border-top:none; }
+#genre-box .genre-head{ display:flex; align-items:center; gap:.5rem; font-weight:700; }
+#genre-box .genre-tag{
+  flex:none; border-radius:999px; background:var(--accent); color:var(--on-accent);
+  padding:.05rem .55rem; font-size:.7rem; font-weight:700;
+}
+#genre-box .genre-opts{ display:flex; flex-wrap:wrap; gap:.35rem; padding-top:.35rem; }
+#genre-box .opt-chip{
+  border:1px solid var(--border); border-radius:999px; padding:.1rem .6rem; font-size:.8rem;
+}
+#genre-box .opt-chip.in-play{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:700; }
 
 #rotate-hint{ display:none; margin:0; padding:.25rem .75rem; text-align:center; font-size:.75rem; color:var(--dim); }
 @media (orientation:portrait){ #rotate-hint{ display:block; } }
@@ -141,9 +208,11 @@ button:disabled{ opacity:.4; cursor:default; }
         <div class="status-card">
           <p id="status-text" role="status">読み込み中…</p>
           <div id="players-line"></div>
+          <div id="config-line"></div>
           <div id="net-line"><span class="dot wait" id="net-dot"></span><span id="net-txt">接続中…</span></div>
         </div>
         <div class="hud-btns">
+          <button type="button" id="btn-genres" class="hud-btn" aria-expanded="false">ジャンル一覧</button>
           <button type="button" id="btn-fs" class="hud-btn">全画面</button>
           <button type="button" id="btn-sound" class="hud-btn">音ON</button>
           <button type="button" id="btn-vib" class="hud-btn">バイブON</button>
@@ -151,7 +220,13 @@ button:disabled{ opacity:.4; cursor:default; }
       </div>
     </div>
 
-    <section class="panel-wrap" aria-label="操作パネル">
+    <div id="genre-box" hidden>
+      <div class="genre-head-row"><h2>ジャンル一覧</h2><button type="button" id="btn-genres-close">閉じる</button></div>
+      <p class="genre-note" id="genre-note"></p>
+      <ul id="genre-list"></ul>
+    </div>
+
+    <section class="panel-wrap" id="panel-wrap" aria-label="操作パネル">
       <div class="panel">
         <p id="notice" role="alert"><span id="notice-txt"></span><button type="button" id="notice-close">閉じる</button></p>
 
@@ -168,8 +243,23 @@ button:disabled{ opacity:.4; cursor:default; }
             </form>
             <div id="lobby-actions" class="btn-row" hidden>
               <button type="button" class="btn-accent" id="btn-cpu">CPUと対戦</button>
-              <button type="button" class="btn-outline-accent" id="btn-2p">2人で対戦開始</button>
+              <button type="button" class="btn-outline-accent" id="btn-2p">みんなで対戦開始（2〜6人）</button>
               <button type="button" class="btn-plain" id="btn-leave">退室</button>
+            </div>
+            <div class="mode-area" id="mode-area">
+              <p class="mode-label">対戦モード</p>
+              <div class="mode-row" role="group" aria-label="対戦モード">
+                <button type="button" class="mode-btn" id="mode-classic" data-mode="classic">普通のクアルト</button>
+                <button type="button" class="mode-btn" id="mode-new" data-mode="new">新クアルト</button>
+                <button type="button" class="mode-btn" id="mode-random" data-mode="random">全ランダム</button>
+                <button type="button" class="mode-btn" id="mode-custom" data-mode="custom">カスタム</button>
+              </div>
+              <p class="mode-note" id="mode-note"></p>
+              <div class="custom-area" id="custom-area" hidden>
+                <p class="custom-label">出るジャンルを4〜8つ選んでね（選んだジャンル×各2種類の組み合わせで、16個のコマができるよ。各ジャンルの種類2つはランダムで決まるよ。選ばなかったジャンルは全部同じ特徴に統一されるよ）</p>
+                <div class="genre-row" id="genre-row"></div>
+                <p class="custom-count" id="custom-count"></p>
+              </div>
             </div>
           </div>
 
@@ -180,13 +270,6 @@ button:disabled{ opacity:.4; cursor:default; }
               <p class="place-note" id="place-note"></p>
             </div>
             <p class="dim-note" id="watch-note" hidden></p>
-            <div class="btn-row" style="padding-top:.5rem">
-              <button type="button" class="btn-plain" id="btn-abort">やめてロビーに戻る</button>
-            </div>
-            <div class="claim-row">
-              <p class="claim-hint">4つそろったと思ったら押してね　当たれば勝ち、外れたら負けだよ</p>
-              <button type="button" id="btn-claim">クアルト！</button>
-            </div>
           </div>
 
           <!-- 終了 -->
@@ -194,7 +277,6 @@ button:disabled{ opacity:.4; cursor:default; }
             <p class="result-text" id="result-text" role="status"></p>
             <div class="btn-row">
               <button type="button" class="btn-accent" id="btn-rematch">もう一局</button>
-              <button type="button" class="btn-plain" id="btn-lobby2">ロビーに戻る</button>
             </div>
           </div>
         </div>
@@ -205,7 +287,9 @@ button:disabled{ opacity:.4; cursor:default; }
         </div>
         <div class="info-box" id="rules-box" hidden>
           <p><strong>クアルトのルール</strong></p>
-          <p>コマは16種類。「高い／低い」「明るい／暗い」「丸い／四角い」「穴あり／穴なし」の組み合わせで全部違うよ。</p>
+          <p>特徴のジャンルは全部で8つ：高さ（高い／低い）、色（ハニー／茶色／赤／黒／青／紫）、形（丸／四角／三角／五角形／星／太陽）、穴（穴なし／穴あり／穴飛び出し）、模様（模様なし／斜めストライプ／ドット柄／チェック柄）、透明度（不透明／半透明）、光（光らない／点滅）、震（震えない／震える）。色はどれも落ち着いたシックな色合いで、形は柱のまま側面の輪郭だけが変わるよ。穴飛び出しは中心が丸く凸っと飛び出してる。模様（斜めストライプ／ドット柄／チェック柄）は側面だけにクリーム色で入る（どの色でも同じ模様）。半透明はすりガラスみたいにむこうがぼんやり透けるよ（前より透けにくくしてあるよ）。点滅するコマは2秒ごとにぼんやり点いたり消えたりするよ（まぶしくないし、高速点滅じゃないよ）。震えるコマはずっと小刻みに震えてるよ。</p>
+          <p>対戦は2〜6人の個人戦。順番は1番→2番→3番→…と均等に回るよ（コマを渡された人が置いて、その人が次の人に渡すコマを選ぶ）。最初に正しく「クアルト！」と言えた人の勝ち。外れた申告をした人は脱落して、残りのメンバーで続けて、最後まで残った1人も勝ちだよ。</p>
+          <p>対戦モードは4つ：普通のクアルト（高さ・色＝ハニー／茶色・形＝丸／四角・穴の定番16個）、新クアルト（普通のクアルトの4ジャンル＋新ジャンル（模様・透明・光・震え）から1つ＝計5ジャンル、追加分はランダム）、全ランダム（8ジャンルから4つ・各2種類が全部ランダム）、カスタム（出るジャンルを4〜8つ自分で選べて、各ジャンルの種類2つはランダム。選んだジャンル×各2種類の組み合わせでコマができる。選ばなかったジャンルは全部同じ特徴に統一される：高さ＝高い・色＝茶色・形＝丸・穴＝穴なし・模様＝模様なし・透明度＝不透明・光＝光らない・震＝震えない）。どのモードでも登場するのは計16個のコマだけだよ（盤は4×4のまま）。今回選ばれたジャンルと種類は画面の上のほうに表示されるよ。選ばれなかったジャンルでも、同じ値が4つ並んだらそれも勝ちになるよ。そのジャンルの値はコマごとにランダムに配ってあって、どのジャンルでも同じ値が4つ以上出ることがあるよ。右上の「ジャンル一覧」ボタンで、全部でどんなジャンルと種類があるかいつでも確認できるよ。</p>
           <p>自分の番は2段構え：①相手に渡すコマを選ぶ → 相手がそれを盤に置く ②次は相手が選んだコマを自分が置く。これを繰り返すよ。</p>
           <p>縦・横・ななめのどれか1列に、どれか1つの特徴が全部同じコマが4つ並んだら、「クアルト！」ボタンで申告した人の勝ち。ゲームは自動では判定しないよ。自分が置いてそろえても申告しなければ勝ちにならないし、相手がそろえたのに気づいて先に申告すれば自分の勝ち。外れた申告はその場で負けになるから注意！</p>
           <p>3D盤はドラッグで回転、ピンチ／ホイールで拡大縮小できるよ。渡すコマは盤の外に並んだコマを直接タップ／クリックして選んでね。</p>
@@ -213,6 +297,10 @@ button:disabled{ opacity:.4; cursor:default; }
         <div class="info-box" id="log-box" hidden><ul id="log-list"></ul></div>
       </div>
     </section>
+    <button type="button" id="btn-abort" class="corner-btn" hidden>やめてロビーに戻る</button>
+    <button type="button" id="btn-lobby2" class="corner-btn" hidden>ロビーに戻る</button>
+    <button type="button" id="btn-undo" hidden>一手戻る</button>
+    <button type="button" id="btn-claim" hidden>クアルト！</button>
   </div>
   <p id="rotate-hint">端末を横にするか、右上の「全画面」ボタンで大きく遊べるよ</p>
   <p id="footer">テレみゲームアリーナ｜<a href="https://teremivt.github.io/" target="_blank" rel="noreferrer">https://teremivt.github.io/</a></p>
@@ -234,29 +322,304 @@ function guardName(name){
   return n;
 }
 
-/* ================= コマ・勝敗（判定は申告制） ================= */
-var ATTRS = [
-  { bit:8, on:"高い", off:"低い", shortOn:"高", shortOff:"低" },
-  { bit:4, on:"明るい", off:"暗い", shortOn:"明", shortOff:"暗" },
-  { bit:2, on:"丸い", off:"四角い", shortOn:"丸", shortOff:"四" },
-  { bit:1, on:"穴あり", off:"穴なし", shortOn:"穴", shortOff:"詰" }
+/* ================= コマ・勝敗（判定は申告制） =================
+   特徴は8ジャンル。対戦ごとに4ジャンルがランダムで選ばれ、各2種類ずつで
+   2^4=16個のコマになる。コマIDの各ビットは「選ばれたジャンル（selの並び順）
+   のどちらの種類か」を表す。選ばれなかったジャンルも勝敗判定（checkWin）の
+   対象で、その値はコマごとに配分表（config.assign）でランダムに配ってある：
+   どのジャンルでも同じ値が4つ以上出ることがあるので、選ばれなかった
+   ジャンルで4つ揃っても勝ちになる。ただし全コマが同じ値しかないジャンル
+   （配分表が無い場合の単一値フォールバック）は、揃って当然なので対象外。 */
+var GENRE_DEFS = [
+  { key:"height", name:"高さ", options:[
+    { id:"low", label:"低い", short:"低" }, { id:"tall", label:"高い", short:"高" } ] },
+  { key:"color", name:"色", options:[
+    { id:"honey", label:"ハニー", short:"ハニー" }, { id:"brown", label:"茶色", short:"茶" },
+    { id:"red", label:"赤", short:"赤" }, { id:"black", label:"黒", short:"黒" },
+    { id:"blue", label:"青", short:"青" }, { id:"purple", label:"紫", short:"紫" } ] },
+  { key:"shape", name:"形", options:[
+    { id:"circle", label:"丸", short:"丸" }, { id:"square", label:"四角", short:"四" },
+    { id:"triangle", label:"三角", short:"三角" }, { id:"pentagon", label:"五角形", short:"五角" },
+    { id:"star", label:"星", short:"星" }, { id:"sun", label:"太陽", short:"太陽" } ] },
+  { key:"hole", name:"穴", options:[
+    { id:"none", label:"穴なし", short:"詰" }, { id:"hole", label:"穴あり", short:"穴" },
+    { id:"bump", label:"穴飛び出し", short:"凸" } ] },
+  { key:"pattern", name:"模様", options:[
+    { id:"plain", label:"模様なし", short:"模様なし" }, { id:"stripes", label:"斜めストライプ", short:"ストライプ" },
+    { id:"dots", label:"ドット柄", short:"ドット" }, { id:"check", label:"チェック柄", short:"チェック" } ] },
+  { key:"opacity", name:"透明度", options:[
+    { id:"opaque", label:"不透明", short:"不透明" }, { id:"translucent", label:"半透明", short:"半透明" } ] },
+  { key:"glow", name:"光", options:[
+    { id:"dark", label:"光らない", short:"光らない" }, { id:"blink", label:"点滅", short:"点滅" } ] },
+  { key:"vibrate", name:"震", options:[
+    { id:"still", label:"震えない", short:"震えない" }, { id:"shake", label:"震える", short:"震える" } ] }
 ];
-function pieceLabel(id){ return ATTRS.map(function(a){ return (id & a.bit) ? a.on : a.off; }).join("・"); }
-function shortLabel(id){ return ATTRS.map(function(a){ return (id & a.bit) ? a.shortOn : a.shortOff; }).join("・"); }
+var BITS = [8,4,2,1];
+function genreDef(key){ for (var i=0;i<GENRE_DEFS.length;i++) if (GENRE_DEFS[i].key === key) return GENRE_DEFS[i]; return null; }
+function optionDef(key, oid){ var d = genreDef(key); if (!d) return null; for (var i=0;i<d.options.length;i++) if (d.options[i].id === oid) return d.options[i]; return null; }
+function defaultConfig(){
+  return { sel:["height","color","shape","hole"],
+    picks:{ height:["low","tall"], color:["honey","brown"], shape:["circle","square"],
+            hole:["none","hole"], pattern:["plain"], opacity:["opaque"], glow:["dark"], vibrate:["still"] } };
+}
+function shuffled(arr){
+  var a = arr.slice();
+  for (var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random() * (i+1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function randomConfig(){
+  var keys = shuffled(GENRE_DEFS.map(function(d){ return d.key; }));
+  var sel = keys.slice(0,4);
+  var picks = {};
+  GENRE_DEFS.forEach(function(d){
+    var ids = d.options.map(function(o){ return o.id; });
+    if (sel.indexOf(d.key) >= 0) picks[d.key] = shuffled(ids).slice(0,2);
+    else picks[d.key] = [ids[Math.floor(Math.random() * ids.length)]];
+  });
+  return { sel:sel, picks:picks };
+}
+/* カスタムで選ばなかったジャンルは、全部この値に統一する（コマごとにバラバラにしない） */
+var UNSELECTED_FIXED = { height:"tall", color:"brown", shape:"circle", hole:"none",
+  pattern:"plain", opacity:"opaque", glow:"dark", vibrate:"still" };
+/* カスタム：出るジャンル4〜8つは指定、種類2つずつはランダム。選ばなかったジャンルは固定値に統一 */
+function customConfig(selKeys){
+  var sel = (Array.isArray(selKeys) ? selKeys : []).filter(function(k){ return !!genreDef(k); });
+  if (sel.length < 4 || sel.length > 8 || new Set(sel).size !== sel.length) return randomConfig();
+  var picks = {};
+  GENRE_DEFS.forEach(function(d){
+    var ids = d.options.map(function(o){ return o.id; });
+    if (sel.indexOf(d.key) >= 0) picks[d.key] = shuffled(ids).slice(0,2);
+    else picks[d.key] = [UNSELECTED_FIXED[d.key]];
+  });
+  return { sel:sel.slice(), picks:picks };
+}
+/* 選ばれなかったジャンル用：16コマへ値をランダムに配分する。
+   選ばれなかったジャンルでも4つ揃えば勝ちになるよう、どのジャンルでも
+   同じ値が4つ以上出る可能性がある配分にする（均等に薄く配って揃わなく
+   することはしない）。ランダムの結果どの値も4つに届かなかった場合は、
+   1つの値を4か所に置いて、少なくともその値では揃う可能性を残す。 */
+function scatteredAssign(ids){
+  if (!ids.length) return [];
+  if (ids.length === 1){
+    var single = [];
+    for (var s=0;s<16;s++) single.push(ids[0]);
+    return single;
+  }
+  var out = [];
+  for (var i=0;i<16;i++) out.push(ids[Math.floor(Math.random() * ids.length)]);
+  var counts = {};
+  out.forEach(function(id){ counts[id] = (counts[id] || 0) + 1; });
+  var max = 0;
+  Object.keys(counts).forEach(function(k){ if (counts[k] > max) max = counts[k]; });
+  if (max < 4){
+    var target = ids[Math.floor(Math.random() * ids.length)];
+    var positions = shuffled([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]).slice(0,4);
+    positions.forEach(function(p){ out[p] = target; });
+  }
+  return shuffled(out);
+}
+/* 選ばれたジャンル（4〜8つ）について、16コマ分の値テーブルを作る。
+   最初の4ジャンルはビットの全組み合わせ（2^4=16通り）にするので、5ジャンル目
+   以降が増えても16コマは必ず全部バラバラの組み合わせになる。5つ目以降の
+   ジャンルは8個ずつの均等配分をランダムに割り当てる。各ジャンルとも
+   2種類が8個ずつ出るので、どのジャンルでも4つ揃う可能性が残る。 */
+function balancedColumn(){
+  return shuffled([0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]);
+}
+function detColumnBit(idx, id){
+  var b = [ (id & 8) ? 1 : 0, (id & 4) ? 1 : 0, (id & 2) ? 1 : 0, (id & 1) ? 1 : 0 ];
+  if (idx < 4) return b[idx];
+  if (idx === 4) return b[0] ^ b[1];
+  if (idx === 5) return b[0] ^ b[2];
+  if (idx === 6) return b[0] ^ b[3];
+  return b[1] ^ b[2];
+}
+function buildValues(cfg, deterministic){
+  var values = {};
+  cfg.sel.forEach(function(key, idx){
+    var pair = cfg.picks[key], col = [], id, bit;
+    if (idx < 4){
+      for (id=0; id<16; id++) col.push(pair[(id & BITS[idx]) ? 1 : 0]);
+    } else if (deterministic){
+      for (id=0; id<16; id++) col.push(pair[detColumnBit(idx, id)]);
+    } else {
+      var bits = balancedColumn();
+      for (id=0; id<16; id++) col.push(pair[bits[id]]);
+    }
+    values[key] = col;
+  });
+  return values;
+}
+function withAssignments(cfg, fixedUnselected){
+  var assign = {};
+  GENRE_DEFS.forEach(function(def){
+    if (cfg.sel.indexOf(def.key) >= 0) return;
+    /* fixedUnselected のモード（普通のクアルト／カスタム）では、選ばれなかった
+       ジャンルに配分表を作らず、全コマとも picks の単一値に統一する。
+       普通のクアルトは選ばれていないのが新ジャンルだけなので、結果として
+       新ジャンル（模様なし・不透明・光らない・震えない）が一切出なくなる */
+    if (fixedUnselected) return;
+    assign[def.key] = scatteredAssign(def.options.map(function(o){ return o.id; }));
+  });
+  cfg.assign = assign;
+  cfg.values = buildValues(cfg, false);
+  return cfg;
+}
+/* 新クアルト：普通のクアルトの4ジャンル＋新ジャンル（模様・透明・光・震え）から1つ＝計5ジャンル。
+   追加される1ジャンルと、その種類2つはランダム */
+var NEW_GENRE_KEYS = ["pattern","opacity","glow","vibrate"];
+function newQuartoConfig(){
+  var cfg = defaultConfig();
+  var extra = NEW_GENRE_KEYS[Math.floor(Math.random() * NEW_GENRE_KEYS.length)];
+  var def = genreDef(extra);
+  cfg.picks[extra] = shuffled(def.options.map(function(o){ return o.id; })).slice(0,2);
+  NEW_GENRE_KEYS.forEach(function(k){
+    if (k === extra) return;
+    var d2 = genreDef(k);
+    cfg.picks[k] = [d2.options[Math.floor(Math.random() * d2.options.length)].id];
+  });
+  cfg.sel = ["height","color","shape","hole", extra];
+  return cfg;
+}
+function configForMode(mode, customSel){
+  if (mode === "classic") return withAssignments(defaultConfig(), true);
+  if (mode === "new") return withAssignments(newQuartoConfig());
+  if (mode === "custom") return withAssignments(customConfig(customSel), true);
+  return withAssignments(randomConfig());
+}
+var MODE_NAMES = { classic:"普通のクアルト", new:"新クアルト", random:"全ランダム", custom:"カスタム" };
+function sanitizeMode(v){ return (v === "classic" || v === "new" || v === "random" || v === "custom") ? v : "random"; }
+function sanitizeCustomSel(v){
+  if (!Array.isArray(v)) return null;
+  var sel = v.filter(function(k){ return !!genreDef(k); });
+  if (sel.length < 4 || sel.length > 8 || new Set(sel).size !== sel.length) return null;
+  return sel.slice();
+}
+/* ロビーでのモード選択（この端末のUI状態。開始時に共有状態へ載る） */
+var uiMode = "random";
+var uiCustomSel = ["height","color","shape","hole"];
+function sanitizeConfig(d, mode){
+  if (!d || typeof d !== "object" || !Array.isArray(d.sel) || !d.picks || typeof d.picks !== "object") return defaultConfig();
+  var sel = d.sel.filter(function(k){ return !!genreDef(k); });
+  if (sel.length < 4 || sel.length > 8 || new Set(sel).size !== sel.length) return defaultConfig();
+  var picks = {};
+  for (var i=0;i<GENRE_DEFS.length;i++){
+    var def = GENRE_DEFS[i], raw = d.picks[def.key];
+    if (!Array.isArray(raw)) return defaultConfig();
+    var valid = raw.filter(function(oid){ return !!optionDef(def.key, oid); });
+    if (sel.indexOf(def.key) >= 0){
+      if (valid.length !== 2 || valid[0] === valid[1]) return defaultConfig();
+      picks[def.key] = valid.slice(0,2);
+    } else {
+      /* カスタムで選ばなかったジャンルは指定の固定値に統一する */
+      if (mode === "custom") picks[def.key] = [UNSELECTED_FIXED[def.key]];
+      else {
+        if (valid.length < 1) return defaultConfig();
+        picks[def.key] = [valid[0]];
+      }
+    }
+  }
+  /* 選ばれなかったジャンルの配分表（16コマ分）。無い／壊れているジャンルは落として単一値にフォールバック */
+  var assign = null;
+  if (d.assign && typeof d.assign === "object"){
+    assign = {};
+    GENRE_DEFS.forEach(function(def){
+      if (sel.indexOf(def.key) >= 0) return;
+      /* 普通のクアルトでは新ジャンルの配分表を持たない（古い状態に残っていても落とす） */
+      if (mode === "classic" && NEW_GENRE_KEYS.indexOf(def.key) >= 0) return;
+      /* カスタムでは選ばなかったジャンルの配分表を持たない（固定値に統一される） */
+      if (mode === "custom") return;
+      var arr = d.assign[def.key];
+      if (Array.isArray(arr) && arr.length === 16 && arr.every(function(oid){ return !!optionDef(def.key, oid); }))
+        assign[def.key] = arr.slice();
+    });
+    if (!Object.keys(assign).length) assign = null;
+  }
+  /* 選ばれたジャンルの値テーブル（16コマ分・各種類8個ずつ）。壊れていたら決定的な配分で作り直す */
+  var values = null;
+  if (d.values && typeof d.values === "object"){
+    values = {};
+    var valuesOk = true;
+    sel.forEach(function(key){
+      var arr = d.values[key], pair = picks[key];
+      if (!Array.isArray(arr) || arr.length !== 16){ valuesOk = false; return; }
+      var c0 = 0, c1 = 0, ok = true;
+      arr.forEach(function(oid){ if (oid === pair[0]) c0++; else if (oid === pair[1]) c1++; else ok = false; });
+      if (!ok || c0 !== 8 || c1 !== 8){ valuesOk = false; return; }
+      values[key] = arr.slice();
+    });
+    if (!valuesOk) values = null;
+  }
+  if (!values) values = buildValues({ sel:sel, picks:picks }, true);
+  return { sel:sel, picks:picks, assign:assign, values:values };
+}
+function currentConfig(){ return (typeof G !== "undefined" && G && G.config) ? G.config : defaultConfig(); }
+function pieceSpec(id){
+  var cfg = currentConfig(), spec = {};
+  GENRE_DEFS.forEach(function(def){
+    var idx = cfg.sel.indexOf(def.key);
+    if (idx >= 0){
+      /* 選ばれたジャンルは値テーブル（16コマ分）から引く。テーブルが無い古い状態では
+         最初の4ジャンルはビット配分、5つ目以降は決定的配分で代用する */
+      if (cfg.values && Array.isArray(cfg.values[def.key]) && cfg.values[def.key].length === 16) spec[def.key] = cfg.values[def.key][id];
+      else if (idx < 4) spec[def.key] = cfg.picks[def.key][(id & BITS[idx]) ? 1 : 0];
+      else spec[def.key] = cfg.picks[def.key][detColumnBit(idx, id)];
+    }
+    else if (cfg.assign && Array.isArray(cfg.assign[def.key]) && cfg.assign[def.key].length === 16) spec[def.key] = cfg.assign[def.key][id];
+    else spec[def.key] = cfg.picks[def.key][0];
+  });
+  return spec;
+}
+function allSpecs(){ var arr = []; for (var i=0;i<16;i++) arr.push(pieceSpec(i)); return arr; }
+function pieceLabel(id){
+  var cfg = currentConfig(), spec = pieceSpec(id);
+  return cfg.sel.map(function(key){ var opt = optionDef(key, spec[key]); return opt ? opt.label : spec[key]; }).join("・");
+}
+function shortLabel(id){
+  var cfg = currentConfig(), spec = pieceSpec(id);
+  return cfg.sel.map(function(key){ var opt = optionDef(key, spec[key]); return opt ? opt.short : spec[key]; }).join("・");
+}
+function configSummary(){
+  var cfg = currentConfig();
+  return cfg.sel.map(function(key){
+    var def = genreDef(key);
+    var labels = cfg.picks[key].map(function(oid){ return optionDef(key, oid).label; });
+    return def.name + "（" + labels.join("／") + "）";
+  }).join("・");
+}
 var LINES = [
   [0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],
   [0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15],
   [0,5,10,15],[3,6,9,12]
 ];
 function checkWin(board){
+  var cfg = currentConfig();
+  var specs = allSpecs();
+  /* 判定するジャンルの順番：選ばれたジャンル（selの順）を先に、選ばれなかった
+     ジャンルをそのあとに。選ばれなかったジャンルで揃っても勝ちになる。 */
+  var orderedKeys = [];
+  cfg.sel.forEach(function(k){ if (orderedKeys.indexOf(k) < 0) orderedKeys.push(k); });
+  GENRE_DEFS.forEach(function(d){ if (orderedKeys.indexOf(d.key) < 0) orderedKeys.push(d.key); });
+  /* 全コマで1種類しかないジャンルは揃って当然なので対象外（配分表が無い場合の単一値フォールバック対策） */
+  var distinctCounts = {};
+  orderedKeys.forEach(function(key){
+    var seen = {};
+    specs.forEach(function(s){ seen[s[key]] = true; });
+    distinctCounts[key] = Object.keys(seen).length;
+  });
   for (var li=0; li<LINES.length; li++){
     var line = LINES[li];
     var ids = line.map(function(c){ return board[c]; });
     if (ids.some(function(p){ return p === null || p === undefined; })) continue;
-    for (var ai=0; ai<ATTRS.length; ai++){
-      var a = ATTRS[ai];
-      var bits = ids.map(function(id){ return (id & a.bit) ? 1 : 0; });
-      if (bits.every(function(b){ return b === bits[0]; })) return { line:line, attr: bits[0] ? a.on : a.off };
+    for (var gi=0; gi<orderedKeys.length; gi++){
+      var key = orderedKeys[gi];
+      if (distinctCounts[key] < 2) continue;
+      var v0 = specs[ids[0]][key];
+      var allSame = ids.every(function(id){ return specs[id][key] === v0; });
+      if (allSame){
+        var def = genreDef(key), opt = optionDef(key, v0);
+        return { line:line, attr: def.name + "：" + (opt ? opt.label : v0) };
+      }
     }
   }
   return null;
@@ -308,8 +671,43 @@ function freshState(){
     phase:"lobby", gameId:0, players:[], board:Array(16).fill(null), pool:[],
     hand:null, picker:null, placer:null, winner:null, winLine:null, winAttr:null,
     endReason:null, draw:false, vsCpu:false, log:[], moveCount:0,
+    config:null, outSeats:[], mode:"random", customSel:null, history:[],
     stamp:0, stampBy:"", room:ROOM, ver:VER
   };
+}
+/* 一手戻る用：pick／place の直前の状態を履歴に積む（最大32手＝16コマ×2段階） */
+function snapshotState(){
+  return {
+    board: G.board.slice(), pool: G.pool.slice(), hand: G.hand,
+    picker: G.picker, placer: G.placer, phase: G.phase,
+    moveCount: G.moveCount, outSeats: (G.outSeats || []).slice()
+  };
+}
+function pushHistory(){
+  G.history = (Array.isArray(G.history) ? G.history : []).concat([snapshotState()]).slice(-32);
+}
+function sanitizeHistory(d){
+  if (!Array.isArray(d)) return [];
+  var out = [];
+  d.slice(-32).forEach(function(s){
+    if (!s || typeof s !== "object" || !Array.isArray(s.board) || !Array.isArray(s.pool)) return;
+    var board = Array(16).fill(null);
+    for (var i=0;i<16;i++){
+      var v = s.board[i];
+      board[i] = (typeof v === "number" && v >= 0 && v < 16) ? Math.floor(v) : null;
+    }
+    var pool = s.pool.filter(function(v){ return typeof v === "number" && v >= 0 && v < 16; }).map(function(v){ return Math.floor(v); });
+    if (s.phase !== "pick" && s.phase !== "place") return;
+    out.push({
+      board: board, pool: pool,
+      hand: (typeof s.hand === "number" && s.hand >= 0 && s.hand < 16) ? Math.floor(s.hand) : null,
+      picker: (typeof s.picker === "number" && s.picker >= 0 && s.picker < 6) ? Math.floor(s.picker) : null,
+      placer: (typeof s.placer === "number" && s.placer >= 0 && s.placer < 6) ? Math.floor(s.placer) : null,
+      phase: s.phase, moveCount: (+s.moveCount) || 0,
+      outSeats: Array.isArray(s.outSeats) ? s.outSeats.filter(function(v){ return typeof v === "number" && v >= 0 && v < 6; }).map(function(v){ return Math.floor(v); }) : []
+    });
+  });
+  return out;
 }
 var G = freshState();
 var stateReceived = false;
@@ -326,18 +724,34 @@ function nameOf(seat){
   return "";
 }
 function actorSeat(){ return G.phase === "pick" ? G.picker : G.phase === "place" ? G.placer : null; }
+/* 多人数（2〜6人）個人戦：順番は 1→2→3→… と均等に回し、脱落した人は飛ばす */
+function activeSeats(){
+  return G.players.map(function(p){ return p.seat; }).filter(function(s){ return G.outSeats.indexOf(s) < 0; });
+}
+function nextActiveSeat(seat){
+  var n = G.players.length;
+  if (!n || seat === null || seat === undefined) return null;
+  var s = seat;
+  for (var i=0;i<n;i++){ s = (s + 1) % n; if (G.outSeats.indexOf(s) < 0) return s; }
+  return seat;
+}
 
-function startMatch(){
+function startMatch(mode, customSel){
   G.gameId += 1;
+  G.mode = sanitizeMode(mode || G.mode || uiMode);
+  G.customSel = G.mode === "custom" ? (sanitizeCustomSel(customSel) || sanitizeCustomSel(G.customSel) || uiCustomSel.slice()) : (sanitizeCustomSel(customSel) || G.customSel || null);
+  G.config = configForMode(G.mode, G.customSel);
   G.board = Array(16).fill(null);
   G.pool = []; for (var i=0;i<16;i++) G.pool.push(i);
   G.hand = null; G.winner = null; G.winLine = null; G.winAttr = null;
-  G.endReason = null; G.draw = false; G.moveCount = 0;
-  G.phase = "pick"; G.picker = 0; G.placer = 1;
-  pushLog("対戦開始！ まず先手が相手に渡すコマを選ぶよ");
+  G.endReason = null; G.draw = false; G.moveCount = 0; G.outSeats = []; G.history = [];
+  G.phase = "pick"; G.picker = 0; G.placer = nextActiveSeat(0);
+  pushLog("対戦開始！ モード：" + (MODE_NAMES[G.mode] || MODE_NAMES.random) + "／今回の特徴は " + configSummary());
+  pushLog("まず1番が、次の人に渡すコマを選ぶよ");
 }
 function applyPick(pieceId){
   if (G.picker === null || G.placer === null) return;
+  pushHistory();
   G.pool = G.pool.filter(function(p){ return p !== pieceId; });
   G.hand = pieceId; G.moveCount += 1;
   pushLog(nameOf(G.picker) + " が「" + pieceLabel(pieceId) + "」を " + nameOf(G.placer) + " に渡した");
@@ -346,11 +760,12 @@ function applyPick(pieceId){
 function applyPlace(cell){
   var piece = G.hand;
   if (piece === null || G.placer === null) return;
+  pushHistory();
   G.board[cell] = piece; G.hand = null; G.moveCount += 1;
   pushLog(nameOf(G.placer) + " が「" + pieceLabel(piece) + "」を置いた");
   if (G.board.every(function(c){ return c !== null; })){
     if (checkWin(G.board)){
-      G.picker = G.placer; G.placer = G.placer === 0 ? 1 : 0; G.phase = "pick";
+      G.picker = G.placer; G.placer = nextActiveSeat(G.placer); G.phase = "pick";
       pushLog("盤がいっぱい！ クアルトがそろっていたら「クアルト！」と申告してね");
     } else {
       G.phase = "finished"; G.draw = true; G.endReason = "draw";
@@ -358,22 +773,49 @@ function applyPlace(cell){
     }
     return;
   }
-  G.picker = G.placer; G.placer = G.placer === 0 ? 1 : 0; G.phase = "pick";
+  G.picker = G.placer; G.placer = nextActiveSeat(G.placer); G.phase = "pick";
+}
+function applyUndo(){
+  if (!Array.isArray(G.history) || !G.history.length) return false;
+  var snap = G.history[G.history.length - 1];
+  G.history = G.history.slice(0, -1);
+  G.board = snap.board.slice(); G.pool = snap.pool.slice(); G.hand = snap.hand;
+  G.picker = snap.picker; G.placer = snap.placer; G.phase = snap.phase;
+  G.moveCount = snap.moveCount;
+  if (Array.isArray(snap.outSeats)) G.outSeats = snap.outSeats.slice();
+  G.winner = null; G.winLine = null; G.winAttr = null; G.endReason = null; G.draw = false;
+  pushLog("一手戻ったよ");
+  return true;
 }
 function applyClaim(seat){
   var claimer = null;
   G.players.forEach(function(p){ if (p.seat === seat) claimer = p; });
-  if (!claimer) return;
+  if (!claimer || G.outSeats.indexOf(seat) >= 0) return;
   var win = checkWin(G.board);
-  G.phase = "finished"; G.hand = null;
   if (win){
+    /* 最初に正しく「クアルト！」と言えた人の勝ち */
+    G.phase = "finished"; G.hand = null;
     G.winner = seat; G.winLine = win.line; G.winAttr = win.attr; G.endReason = "claim";
     pushLog(claimer.name + "「クアルト！」―「" + win.attr + "」がそろってる！ " + claimer.name + " の勝ち！");
-  } else {
-    var other = null;
-    G.players.forEach(function(p){ if (p.seat !== seat && !other) other = p; });
-    G.winner = other ? other.seat : seat; G.endReason = "false-claim";
-    pushLog(claimer.name + " が「クアルト！」と言ったけど、そろってなかった… " + (other ? other.name : "?") + " の勝ち！");
+    return;
+  }
+  /* 外れた申告：その人は脱落して、残りのメンバーで続ける。残り1人ならその人の勝ち */
+  G.outSeats = G.outSeats.concat([seat]);
+  var remain = activeSeats();
+  if (remain.length <= 1){
+    G.phase = "finished"; G.hand = null;
+    G.winner = remain.length ? remain[0] : seat; G.endReason = "last-standing";
+    pushLog(claimer.name + " が「クアルト！」と言ったけど、そろってなかった…脱落。最後まで残った " + nameOf(G.winner) + " の勝ち！");
+    return;
+  }
+  pushLog(claimer.name + " が「クアルト！」と言ったけど、そろってなかった… " + claimer.name + " は脱落。残りのメンバーで続けるよ");
+  if (G.phase === "place" && G.placer === seat){
+    if (G.hand !== null){ G.pool.push(G.hand); G.hand = null; }
+    G.phase = "pick"; G.picker = nextActiveSeat(seat); G.placer = nextActiveSeat(G.picker);
+  } else if (G.phase === "pick" && G.picker === seat){
+    G.picker = nextActiveSeat(seat); G.placer = nextActiveSeat(G.picker);
+  } else if (G.phase === "pick" && G.placer === seat){
+    G.placer = nextActiveSeat(G.picker);
   }
 }
 
@@ -487,16 +929,17 @@ function sanitizeState(d){
   if (!d || typeof d !== "object") return null;
   var plist = [];
   if (Array.isArray(d.players)){
-    d.players.slice(0,4).forEach(function(p){
+    d.players.slice(0,6).forEach(function(p){
       if (!p || typeof p !== "object") return;
       plist.push({
-        seat: (p.seat === 1) ? 1 : 0,
+        seat: (typeof p.seat === "number" && p.seat >= 0 && p.seat < 6) ? Math.floor(p.seat) : 0,
         name: guardName(String(p.name || "ななし").slice(0,20)) || "ななし",
         isCpu: !!p.isCpu,
         id: String(p.id || "").slice(0,40)
       });
     });
   }
+  function seatOrNull(v){ return (typeof v === "number" && v >= 0 && v < 6) ? Math.floor(v) : null; }
   var board = Array(16).fill(null);
   if (Array.isArray(d.board)){
     for (var i=0;i<16;i++){
@@ -511,14 +954,19 @@ function sanitizeState(d){
     gameId: (+d.gameId) || 0,
     players: plist, board: board, pool: pool,
     hand: (typeof d.hand === "number" && d.hand >= 0 && d.hand < 16) ? Math.floor(d.hand) : null,
-    picker: (d.picker === 0 || d.picker === 1) ? d.picker : null,
-    placer: (d.placer === 0 || d.placer === 1) ? d.placer : null,
-    winner: (d.winner === 0 || d.winner === 1) ? d.winner : null,
+    picker: seatOrNull(d.picker),
+    placer: seatOrNull(d.placer),
+    winner: seatOrNull(d.winner),
     winLine: Array.isArray(d.winLine) ? d.winLine.filter(function(v){ return typeof v === "number" && v >= 0 && v < 16; }) : null,
     winAttr: d.winAttr ? String(d.winAttr).slice(0,20) : null,
-    endReason: ["claim","false-claim","draw"].indexOf(d.endReason) >= 0 ? d.endReason : null,
+    endReason: ["claim","false-claim","draw","last-standing"].indexOf(d.endReason) >= 0 ? d.endReason : null,
     draw: !!d.draw, vsCpu: !!d.vsCpu,
+    config: sanitizeConfig(d.config, sanitizeMode(d.mode)),
+    mode: sanitizeMode(d.mode),
+    customSel: sanitizeCustomSel(d.customSel),
+    outSeats: Array.isArray(d.outSeats) ? d.outSeats.filter(function(v){ return typeof v === "number" && v >= 0 && v < 6; }).map(function(v){ return Math.floor(v); }) : [],
     log: Array.isArray(d.log) ? d.log.slice(-30).map(function(x){ return String(x).slice(0,200); }) : [],
+    history: sanitizeHistory(d.history),
     moveCount: (+d.moveCount) || 0,
     stamp: (+d.stamp) || 0, stampBy: String(d.stampBy || "").slice(0,40),
     room: String(d.room || "").slice(0,40), ver: (+d.ver) || 0
@@ -537,6 +985,12 @@ function onMessage(topic, payload){
       if (cs === G.stamp && clean.stampBy === me.id) return;
     }
     stateReceived = true;
+    /* 同じ対局・同じ手数なのに受信した状態の履歴が短い／空の場合は、手元の履歴を
+       消さない（古い状態の上書きで「一手戻る」が使えなくなるのを防ぐ） */
+    if (clean.gameId === G.gameId && clean.moveCount === G.moveCount &&
+        Array.isArray(G.history) && G.history.length > 0 &&
+        (!Array.isArray(clean.history) || clean.history.length < G.history.length))
+      clean.history = G.history;
     G = clean; if (cs) G.stamp = cs;
     afterStateChange();
   } else if (topic.indexOf(BASE + "/player/") === 0){
@@ -575,7 +1029,7 @@ setInterval(function(){ if (entered) publishPlayer(); }, 5000);
    穴なしコマに点は付けない。配置アニメーションは0.8秒。 */
 var Board3D = (function(){
   var CELL = 1.28, BOARD_TOP = 0.32;
-  var view = { board:Array(16).fill(null), pool:[], hand:null, winLine:null, canPick:false, canPlace:false };
+  var view = { board:Array(16).fill(null), pool:[], hand:null, winLine:null, canPick:false, canPlace:false, specs:null, specSig:"" };
   var cb = { onPick:function(){}, onPlace:function(){} };
   var ready = false;
 
@@ -604,7 +1058,90 @@ var Board3D = (function(){
     return tex;
   }
 
-  var lightWoodTex, darkWoodTex, lightMat, darkMat;
+  /* 色はどれも原色ギラギラにしない、落ち着いたシックな色合い */
+  var COLOR_PALETTE = {
+    honey:  { base:"#d3af7d", dark:"#b08c54", light:"#ecd3a3" },
+    brown:  { base:"#6f4525", dark:"#482b13", light:"#8f6136" },
+    red:    { base:"#7c3038", dark:"#571e24", light:"#9c4a4c" },
+    black:  { base:"#33302e", dark:"#1b1917", light:"#4d4843" },
+    blue:   { base:"#3a4f66", dark:"#263646", light:"#57738f" },
+    purple: { base:"#5d4a68", dark:"#41314b", light:"#7e658d" }
+  };
+  var colorTexCache = {};
+  function colorTexture(colorId){
+    if (!colorTexCache[colorId]){
+      var p = COLOR_PALETTE[colorId] || COLOR_PALETTE.brown;
+      colorTexCache[colorId] = woodTexture(p.base, p.dark, p.light);
+    }
+    return colorTexCache[colorId];
+  }
+  /* 模様は側面だけに、どの色でも同じクリーム色の柄で入れる。
+     押し出し形状は「ふた面＝素材0／側面＝素材1」と分かれるので、側面専用素材に柄テクスチャを貼る */
+  var patternTexCache = {};
+  function patternTexture(colorId, patternId){
+    var key = colorId + "/" + patternId;
+    if (patternTexCache[key]) return patternTexCache[key];
+    var pal = COLOR_PALETTE[colorId] || COLOR_PALETTE.brown;
+    var c = document.createElement("canvas"); c.width = 128; c.height = 128;
+    var g = c.getContext("2d");
+    if (g){
+      g.fillStyle = pal.base; g.fillRect(0,0,128,128);
+      g.strokeStyle = pal.dark; g.globalAlpha = 0.25; g.lineWidth = 2;
+      for (var w=0; w<5; w++){ g.beginPath(); g.moveTo(w * 32 + 6, 0); g.lineTo(w * 32 - 6, 128); g.stroke(); }
+      /* 模様の濃さは70％くらいに抑える（クリーム色が強すぎて浮かないように） */
+      g.globalAlpha = 0.7; g.fillStyle = "#f3e7c8"; g.strokeStyle = "#f3e7c8";
+      if (patternId === "stripes"){
+        g.lineWidth = 15;
+        for (var k=-2;k<5;k++){ g.beginPath(); g.moveTo(k * 42 - 20, 138); g.lineTo(k * 42 + 108, -10); g.stroke(); }
+      } else if (patternId === "dots"){
+        for (var ry=0; ry<4; ry++) for (var rx=0; rx<4; rx++){
+          g.beginPath(); g.arc(rx * 32 + (ry % 2 ? 24 : 8), ry * 32 + 16, 8, 0, Math.PI * 2); g.fill();
+        }
+      } else if (patternId === "check"){
+        for (var cy=0; cy<4; cy++) for (var cx=0; cx<4; cx++){
+          if ((cx + cy) % 2 === 0) g.fillRect(cx * 32, cy * 32, 32, 32);
+        }
+      }
+      g.globalAlpha = 1;
+    }
+    var tex = new THREE.CanvasTexture(c);
+    tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.RepeatWrapping;
+    tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 4;
+    patternTexCache[key] = tex;
+    return tex;
+  }
+  function sideMaterial(spec){
+    var translucent = spec.opacity === "translucent";
+    var mat = new THREE.MeshStandardMaterial({
+      map: patternTexture(spec.color, spec.pattern), roughness: translucent ? 0.65 : 0.55, metalness: 0.02
+    });
+    if (translucent){ mat.transparent = true; mat.opacity = 0.82; }
+    if (spec.glow === "blink"){
+      var pal = COLOR_PALETTE[spec.color] || COLOR_PALETTE.brown;
+      mat.emissive = new THREE.Color(pal.light);
+      mat.emissiveIntensity = 0.5;
+    }
+    return mat;
+  }
+  function pieceMaterial(spec){
+    var translucent = spec.opacity === "translucent";
+    var mat = new THREE.MeshStandardMaterial({
+      map: colorTexture(spec.color), roughness: translucent ? 0.65 : 0.48, metalness: 0.02
+    });
+    if (translucent){
+      /* すりガラス風：透けるけど向こうはぼんやり。透過率は前より下げて、透明から遠ざけた半透明 */
+      mat.transparent = true; mat.opacity = 0.78;
+    }
+    if (spec.glow === "blink"){
+      /* 点滅用の弱い発光。ぼんやり柔らかく、まぶしくない（点滅の切り替えは描画ループ側で2秒周期に制御） */
+      var pal = COLOR_PALETTE[spec.color] || COLOR_PALETTE.brown;
+      mat.emissive = new THREE.Color(pal.light);
+      mat.emissiveIntensity = 0.5;
+      mat.userData.glowHex = parseInt(pal.light.slice(1), 16);
+      mat.userData.glowIntensity = 0.5;
+    }
+    return mat;
+  }
   function roundedRectShape(s, rad){
     var shape = new THREE.Shape();
     shape.moveTo(-s + rad, -s);
@@ -614,50 +1151,86 @@ var Board3D = (function(){
     shape.lineTo(-s, -s + rad); shape.quadraticCurveTo(-s, -s, -s + rad, -s);
     return shape;
   }
-  function makePiece(id){
-    var tall = (id & 8) !== 0, light = (id & 4) !== 0, round = (id & 2) !== 0, hole = (id & 1) !== 0;
-    var h = tall ? 1.24 : 0.64;               /* 高い：低い ≒ 2：1 */
-    var holeDepth = Math.min(0.3, h * 0.45), holeR = 0.16;
-    var mat = (light ? lightMat : darkMat).clone();
-    var group = new THREE.Group();
-    var body;
-    if (round){
-      /* 側面→上面の輪郭を旋盤状に。穴ありは輪郭が実際に凹みへ潜る */
-      var r = 0.42;
-      var pts = [
-        new THREE.Vector2(0, 0), new THREE.Vector2(r * 0.96, 0), new THREE.Vector2(r, 0.06),
-        new THREE.Vector2(r, h - 0.07), new THREE.Vector2(r * 0.93, h)
-      ];
-      if (hole){
-        pts.push(
-          new THREE.Vector2(holeR + 0.035, h), new THREE.Vector2(holeR, h - 0.05),
-          new THREE.Vector2(holeR, h - holeDepth), new THREE.Vector2(0, h - holeDepth)
-        );
-      } else {
-        pts.push(new THREE.Vector2(r * 0.45, h + 0.012), new THREE.Vector2(0, h + 0.02));
+  /* 柱の形は崩さない：どの形でも「断面の輪郭が違う柱」として押し出す。
+     変わるのは側面から見た輪郭だけ。 */
+  function crossShape(shapeId, scale){
+    var s = scale || 1, shape = new THREE.Shape(), i, a;
+    if (shapeId === "circle"){
+      shape.absarc(0, 0, 0.42 * s, 0, Math.PI * 2, false);
+    } else if (shapeId === "square"){
+      return roundedRectShape(0.39 * s, 0.09 * s);
+    } else if (shapeId === "triangle" || shapeId === "pentagon"){
+      var n = shapeId === "triangle" ? 3 : 5, r = (shapeId === "triangle" ? 0.5 : 0.47) * s;
+      for (i=0;i<n;i++){
+        a = -Math.PI / 2 + i * Math.PI * 2 / n;
+        if (i === 0) shape.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+        else shape.lineTo(Math.cos(a) * r, Math.sin(a) * r);
       }
-      body = new THREE.Mesh(new THREE.LatheGeometry(pts, 44), mat);
-    } else if (hole){
-      /* 四角・穴あり：丸穴を抜いた押し出し＋途中の深さに底面（ドリルの凹み） */
-      var shape = roundedRectShape(0.39, 0.09);
+      shape.closePath();
+    } else if (shapeId === "star" || shapeId === "sun"){
+      var spikes = shapeId === "star" ? 5 : 12;
+      var rOut = 0.52 * s, rIn = (shapeId === "star" ? 0.27 : 0.4) * s;
+      for (i=0;i<spikes*2;i++){
+        var rr = (i % 2 === 0) ? rOut : rIn;
+        a = -Math.PI / 2 + i * Math.PI / spikes;
+        if (i === 0) shape.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+        else shape.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+      }
+      shape.closePath();
+    } else {
+      shape.absarc(0, 0, 0.42 * s, 0, Math.PI * 2, false);
+    }
+    return shape;
+  }
+  function extrudeSide(shape, depth, bevel){
+    var geo = new THREE.ExtrudeGeometry(shape, {
+      depth: depth, bevelEnabled: bevel > 0,
+      bevelThickness: bevel, bevelSize: bevel, bevelSegments: 2, curveSegments: 36
+    });
+    geo.rotateX(-Math.PI / 2);
+    if (bevel > 0) geo.translate(0, bevel, 0);
+    return geo;
+  }
+  function makePiece(id, spec){
+    var h = spec.height === "tall" ? 1.24 : 0.64;   /* 高い：低い ≒ 2：1 */
+    var holeDepth = Math.min(0.3, h * 0.45), holeR = 0.16;
+    var mat = pieceMaterial(spec);
+    var group = new THREE.Group();
+    var shape = crossShape(spec.shape, 1);
+    if (spec.hole === "hole") {
       var holePath = new THREE.Path();
       holePath.absarc(0, 0, holeR, 0, Math.PI * 2, true);
       shape.holes.push(holePath);
-      var geo = new THREE.ExtrudeGeometry(shape, { depth:h, bevelEnabled:true, bevelThickness:0.025, bevelSize:0.025, bevelSegments:2, curveSegments:32 });
-      geo.rotateX(-Math.PI / 2); geo.translate(0, 0.025, 0);
-      body = new THREE.Mesh(geo, mat);
-      var floor = new THREE.Mesh(new THREE.CircleGeometry(holeR + 0.002, 28), mat);
-      floor.rotation.x = -Math.PI / 2;
-      floor.position.y = h - holeDepth + 0.025;
-      group.add(floor);
-    } else {
-      /* 四角・穴なし：角丸の押し出し。上面はまっさら（点なし） */
-      var geo2 = new THREE.ExtrudeGeometry(roundedRectShape(0.385, 0.09), { depth:h - 0.05, bevelEnabled:true, bevelThickness:0.025, bevelSize:0.025, bevelSegments:2, curveSegments:8 });
-      geo2.rotateX(-Math.PI / 2); geo2.translate(0, 0.025, 0);
-      body = new THREE.Mesh(geo2, mat);
     }
+    var body = new THREE.Mesh(extrudeSide(shape, h - 0.04, 0.02),
+      spec.pattern === "plain" ? mat : [mat, sideMaterial(spec)]);
     body.castShadow = true; body.receiveShadow = true;
     group.add(body);
+    if (spec.hole === "hole"){
+      /* 凹みの底面（ドリルで掘ったような穴） */
+      var floor = new THREE.Mesh(new THREE.CircleGeometry(holeR + 0.002, 28), mat);
+      floor.rotation.x = -Math.PI / 2;
+      floor.position.y = h - holeDepth + 0.02;
+      group.add(floor);
+    } else if (spec.hole === "bump"){
+      /* 穴飛び出し：中心が円形に凸っと飛び出す（横から見ると凸） */
+      var bumpMat = mat;
+      var post = new THREE.Mesh(new THREE.CylinderGeometry(holeR, holeR + 0.015, 0.1, 28), bumpMat);
+      post.position.y = h + 0.04; post.castShadow = true;
+      group.add(post);
+      var cap = new THREE.Mesh(new THREE.SphereGeometry(holeR, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), bumpMat);
+      cap.scale.y = 0.55; cap.position.y = h + 0.09; cap.castShadow = true;
+      group.add(cap);
+    }
+    if (spec.glow === "blink"){
+      group.traverse(function(o){
+        if (o.isMesh && (o.material === mat || (Array.isArray(o.material) && o.material.indexOf(mat) >= 0))){
+          o.userData.baseEmissive = mat.userData.glowHex;
+          o.userData.baseEmissiveIntensity = mat.userData.glowIntensity;
+          o.userData.blink = true;
+        }
+      });
+    }
     group.userData.pieceId = id;
     return group;
   }
@@ -677,8 +1250,8 @@ var Board3D = (function(){
     mount.appendChild(renderer.domElement);
 
     var scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x1b1917);
-    scene.fog = new THREE.Fog(0x1b1917, 16, 30);
+    scene.background = new THREE.Color(0x241610);
+    scene.fog = new THREE.Fog(0x241610, 16, 30);
     var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
     camera.position.set(5.4, 7.6, 7.8);
     var controls = { target:{ set:function(){} }, update:function(){} };
@@ -703,41 +1276,29 @@ var Board3D = (function(){
     var fill = new THREE.DirectionalLight(0xbfd4ff, 0.5); fill.position.set(-6, 4, -3); scene.add(fill);
     var rim = new THREE.DirectionalLight(0xffc98a, 0.7); rim.position.set(0, 3, -8); scene.add(rim);
 
-    lightWoodTex = woodTexture("#e08d1c", "#b96f0e", "#f7bc52");
-    darkWoodTex = woodTexture("#2f171d", "#180a0e", "#4c2833");
-    lightMat = new THREE.MeshStandardMaterial({ map:lightWoodTex, roughness:0.46, metalness:0.02 });
-    darkMat = new THREE.MeshStandardMaterial({ map:darkWoodTex, roughness:0.5, metalness:0.02 });
-
-    var tableTex = woodTexture("#262321", "#171412", "#35302b"); tableTex.repeat.set(6, 6);
+    var tableTex = woodTexture("#3a2417", "#241408", "#54341d"); tableTex.repeat.set(6, 6);
     var table = new THREE.Mesh(new THREE.CircleGeometry(16, 48), new THREE.MeshStandardMaterial({ map:tableTex, roughness:0.9, metalness:0 }));
     table.rotation.x = -Math.PI / 2; table.position.y = -0.26; table.receiveShadow = true;
     scene.add(table);
 
+    var frameTex = woodTexture("#6e4522", "#4e2d12", "#8f5f30"); frameTex.repeat.set(2, 2);
     var baseGeo = new THREE.ExtrudeGeometry(roundedRectShape(3.075, 0.3), { depth:0.5, bevelEnabled:true, bevelThickness:0.03, bevelSize:0.03, bevelSegments:2, curveSegments:10 });
     baseGeo.rotateX(-Math.PI / 2); baseGeo.translate(0, -0.25, 0);
-    var base = new THREE.Mesh(baseGeo, new THREE.MeshStandardMaterial({ color:0x232120, roughness:0.55, metalness:0.02 }));
+    var base = new THREE.Mesh(baseGeo, new THREE.MeshStandardMaterial({ map:frameTex, roughness:0.5, metalness:0.03 }));
     base.castShadow = true; base.receiveShadow = true;
     scene.add(base);
-    var stripGeo = new THREE.ExtrudeGeometry(roundedRectShape(3.09, 0.31), { depth:0.14, bevelEnabled:false, curveSegments:10 });
-    stripGeo.rotateX(-Math.PI / 2); stripGeo.translate(0, -0.28, 0);
-    var edgeStrip = new THREE.Mesh(stripGeo, new THREE.MeshStandardMaterial({ color:0xd96c1e, roughness:0.5, metalness:0.02 }));
-    edgeStrip.castShadow = true;
-    scene.add(edgeStrip);
-    var inlay = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.1, 5.5), new THREE.MeshStandardMaterial({ color:0x2a2724, roughness:0.75, metalness:0.02 }));
+    var fieldTex = woodTexture("#96683a", "#74491f", "#bb8c50"); fieldTex.repeat.set(2, 2);
+    var inlay = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.1, 5.5), new THREE.MeshStandardMaterial({ map:fieldTex, roughness:0.55, metalness:0.03 }));
     inlay.position.y = BOARD_TOP - 0.05; inlay.receiveShadow = true;
     scene.add(inlay);
 
     /* マスは沈んだ円形のくぼみ：縁リング＋沈んだ底面 */
     var cellTargets = [];
-    var goldMat = new THREE.MeshStandardMaterial({ color:0xc9973f, roughness:0.35, metalness:0.75 });
-    var bigRing = new THREE.Mesh(new THREE.RingGeometry(2.52, 2.62, 72), goldMat);
-    bigRing.rotation.x = -Math.PI / 2; bigRing.position.y = BOARD_TOP + 0.002; bigRing.receiveShadow = true;
-    scene.add(bigRing);
-    var wellRimMat = goldMat;
-    var wellFloorMat = new THREE.MeshStandardMaterial({ color:0x1b1917, roughness:0.85, metalness:0 });
+    var wellRimMat = new THREE.MeshStandardMaterial({ map:fieldTex, roughness:0.6, metalness:0.02 });
+    var wellFloorMat = new THREE.MeshStandardMaterial({ color:0x5f3c1e, roughness:0.85, metalness:0 });
     for (var cell=0; cell<16; cell++){
       var cp = cellPos(cell);
-      var rimRing = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.02, 10, 40), wellRimMat);
+      var rimRing = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.035, 10, 40), wellRimMat);
       rimRing.rotation.x = Math.PI / 2; rimRing.position.set(cp[0], BOARD_TOP - 0.005, cp[1]); rimRing.receiveShadow = true;
       scene.add(rimRing);
       var wellFloor = new THREE.Mesh(new THREE.CircleGeometry(0.52, 36), wellFloorMat);
@@ -749,7 +1310,26 @@ var Board3D = (function(){
       scene.add(target); cellTargets.push(target);
     }
     var pieces = new Map();
-    for (var id=0; id<16; id++){ var g = makePiece(id); g.visible = false; scene.add(g); pieces.set(id, g); }
+    var builtSig = "__none__";
+    function rebuildIfNeeded(){
+      if (!view.specs || view.specSig === builtSig) return;
+      builtSig = view.specSig;
+      pieces.forEach(function(g){
+        scene.remove(g);
+        g.traverse(function(o){
+          if (o.isMesh){
+            if (o.geometry) o.geometry.dispose();
+            if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(function(m){ if (m.dispose) m.dispose(); });
+          }
+        });
+      });
+      pieces.clear();
+      destKey.clear(); anims.clear();
+      for (var id=0; id<16; id++){
+        var g = makePiece(id, view.specs[id]);
+        g.visible = false; scene.add(g); pieces.set(id, g);
+      }
+    }
     var PLACE_SECS = 0.8;
     var destKey = new Map(), anims = new Map();
     function easeOut(p){ return 1 - Math.pow(1 - p, 3); }
@@ -799,6 +1379,7 @@ var Board3D = (function(){
     function loop(){
       requestAnimationFrame(loop);
       try{
+        rebuildIfNeeded();
         var t = clock.getElapsedTime();
         var want = new Map(), wantKey = new Map();
         view.board.forEach(function(pid, cell){
@@ -836,16 +1417,34 @@ var Board3D = (function(){
             g.position.y += Math.sin(p * Math.PI) * 0.7;
             if (p >= 1) anims.delete(id);
           } else g.position.copy(target);
+          var specI = view.specs ? view.specs[id] : null;
+          if (specI && specI.vibrate === "shake"){
+            /* 震えるコマ：目で見て分かる程度に、ずっと小刻みへ震える */
+            g.position.x += Math.sin(t * 36 + id * 2.3) * 0.017;
+            g.position.z += Math.cos(t * 43 + id * 1.9) * 0.017;
+            g.position.y += Math.abs(Math.sin(t * 47 + id)) * 0.006;
+          }
           if (id === view.hand) g.rotation.y = t * 1.2; else g.rotation.y *= 0.8;
           var cellIndex = view.board.indexOf(id);
           var inWin = view.winLine !== null && cellIndex >= 0 && view.winLine.indexOf(cellIndex) >= 0;
           g.traverse(function(o){
             if (o.isMesh){
-              var m = o.material;
-              if (m && "emissive" in m && m.color){
-                m.emissive.setHex(inWin ? 0xd97706 : 0x000000);
-                m.emissiveIntensity = inWin ? 0.45 + Math.sin(t * 5) * 0.25 : 0;
-              }
+              var mats = Array.isArray(o.material) ? o.material : [o.material];
+              mats.forEach(function(m){
+                if (m && "emissive" in m && m.color){
+                  if (inWin){
+                    m.emissive.setHex(0xd97706);
+                    m.emissiveIntensity = 0.45 + Math.sin(t * 5) * 0.25;
+                  } else if (o.userData.baseEmissive !== undefined){
+                    /* 点滅コマは2秒ごとに点灯・消灯を繰り返す（高速点滅はしない） */
+                    m.emissive.setHex(o.userData.baseEmissive);
+                    m.emissiveIntensity = (Math.floor(t / 2) % 2 === 0) ? o.userData.baseEmissiveIntensity : 0;
+                  } else {
+                    m.emissive.setHex(0x000000);
+                    m.emissiveIntensity = 0;
+                  }
+                }
+              });
             }
           });
         });
@@ -857,9 +1456,10 @@ var Board3D = (function(){
     loop();
   }
 
-  function setState(board, pool, hand, winLine, canPick, canPlace){
+  function setState(board, pool, hand, winLine, canPick, canPlace, specs){
     view.board = board; view.pool = pool; view.hand = hand;
     view.winLine = winLine; view.canPick = canPick; view.canPlace = canPlace;
+    if (specs){ view.specs = specs; view.specSig = JSON.stringify(specs); }
   }
   return { init:init, setState:setState, isReady:function(){ return ready; } };
 })();
@@ -879,7 +1479,7 @@ function doJoin(){
   if (!n){ $("name-error").textContent = "名前を入れてね"; $("name-error").hidden = false; return; }
   $("name-error").hidden = true;
   if (G.phase !== "lobby"){ setNotice("対戦中だよ。終わるまで見学してね"); return; }
-  if (G.players.filter(function(p){ return !p.isCpu; }).length >= 2){ setNotice("席は2つとも埋まってるよ"); return; }
+  if (G.players.filter(function(p){ return !p.isCpu; }).length >= 6){ setNotice("席は6つとも埋まってるよ"); return; }
   me.name = n; entered = true; joinTs = Date.now();
   var seat = G.players.length === 0 ? 0 : 1;
   G.players = G.players.concat([{ seat:seat, name:n, isCpu:false, id:me.id }]).sort(function(a,b){ return a.seat - b.seat; });
@@ -900,8 +1500,11 @@ function doLeave(){
   delete players[me.id];
   publishState(); afterStateChange();
 }
-function doStart(vsCpu){
+function doStart(vsCpu, mode, customSel){
   if (G.phase !== "lobby" && G.phase !== "finished"){ setNotice("対戦中だよ"); return; }
+  var useMode = sanitizeMode(mode || uiMode);
+  var useCustom = sanitizeCustomSel(customSel) || uiCustomSel.slice();
+  if (useMode === "custom" && !sanitizeCustomSel(useCustom)){ setNotice("カスタムはジャンルを4〜8つ選んでね"); return; }
   if (G.players.filter(function(p){ return !p.isCpu; }).length < 1){ setNotice("まず誰か名前を入れて入室してね"); return; }
   if (vsCpu){
     G.players = G.players.filter(function(p){ return p.seat === 0; });
@@ -911,7 +1514,7 @@ function doStart(vsCpu){
     if (G.players.filter(function(p){ return !p.isCpu; }).length < 2){ setNotice("相手がまだ入室してないよ"); return; }
     G.vsCpu = false;
   }
-  startMatch();
+  startMatch(useMode, useCustom);
   publishState(); afterStateChange();
 }
 function doPick(pieceId){
@@ -928,9 +1531,20 @@ function doPlace(cell){
   applyPlace(cell);
   publishState(); afterStateChange();
 }
+function doUndo(){
+  var seat = mySeat();
+  if (seat === null){ setNotice("入室してないよ"); return; }
+  if (G.outSeats.indexOf(seat) >= 0){ setNotice("脱落してるから戻れないよ"); return; }
+  if (G.phase !== "pick" && G.phase !== "place") return;
+  if (!Array.isArray(G.history) || !G.history.length){ setNotice("戻れる手がないよ"); return; }
+  clearTimeout(cpuTimer);
+  if (!applyUndo()) return;
+  publishState(); afterStateChange();
+}
 function doClaim(){
   var seat = mySeat();
   if (seat === null){ setNotice("入室してないよ"); return; }
+  if (G.outSeats.indexOf(seat) >= 0){ setNotice("脱落してるから申告できないよ"); return; }
   if (G.phase !== "pick" && G.phase !== "place") return;
   applyClaim(seat);
   publishState(); afterStateChange();
@@ -999,25 +1613,47 @@ function render(){
     statusText = isMyPlace ? "あなたの番：「" + (G.hand !== null ? pieceLabel(G.hand) : "") + "」を置いてね" : nameOf(G.placer) + " がコマを置いてるよ…";
   } else {
     statusText = G.draw ? "引き分け！"
+      : G.endReason === "last-standing" ? nameOf(G.winner) + " の勝ち！（最後まで残った）"
       : G.endReason === "false-claim" ? nameOf(G.winner) + " の勝ち！（相手のクアルトが外れた）"
       : nameOf(G.winner) + " の勝ち！（" + G.winAttr + " がそろった）";
   }
+  if (seat !== null && G.outSeats.indexOf(seat) >= 0 && (G.phase === "pick" || G.phase === "place"))
+    statusText = "外れた申告で脱落…残りの対戦を見学中だよ";
   $("status-text").textContent = statusText;
 
   var pl = "";
   G.players.forEach(function(p){
     pl += '<span class="' + (seat === p.seat ? "me" : "") + '">' +
-      (p.seat === 0 ? "先手" : "後手") + "：" + escapeHtml(p.name) +
-      (p.isCpu ? "（CPU）" : "") + (seat === p.seat ? "（あなた）" : "") + "</span>";
+      (p.seat + 1) + "番：" + escapeHtml(p.name) +
+      (p.isCpu ? "（CPU）" : "") + (G.outSeats.indexOf(p.seat) >= 0 ? "（脱落）" : "") + (seat === p.seat ? "（あなた）" : "") + "</span>";
   });
   if (seat !== null) pl += "<span>この端末の戦績：" + stats.wins + "勝 " + stats.losses + "敗 " + stats.draws + "分</span>";
   $("players-line").innerHTML = pl;
+  $("config-line").textContent = G.phase === "lobby"
+    ? (uiMode === "classic" ? "モード：普通のクアルト（定番の4ジャンル・16個）"
+      : uiMode === "new" ? "モード：新クアルト（普通の4ジャンル＋新ジャンル1つ＝5ジャンル）"
+      : uiMode === "custom" ? "モード：カスタム（選んだ4〜8ジャンル・種類はランダム）"
+      : "モード：全ランダム（8ジャンルから4つ・各2種類が全部ランダム）")
+    : "モード：" + (MODE_NAMES[G.mode] || MODE_NAMES.random) + "／今回の特徴：" + configSummary();
 
-  /* パネル切り替え */
+  /* パネル切り替え：対局中はルール／対戦ログしかない下部ブロック自体を表示しない
+     （手番の案内は上部のステータスに出るし、クアルト！／ロビーに戻るは隅の独立ボタン） */
+  $("panel-wrap").hidden = (G.phase === "pick" || G.phase === "place");
   $("panel-lobby").hidden = G.phase !== "lobby";
   $("panel-game").hidden = !(G.phase === "pick" || G.phase === "place");
   $("panel-finished").hidden = G.phase !== "finished";
   $("footer").className = G.phase === "lobby" ? "show" : "";
+
+  /* 隅の独立ボタン：クアルト！は右下、その上に一手戻る、ロビーに戻る系は左下。
+     一手戻るはクアルト！と全く同じ条件で対戦中ずっと表示し、戻れる手がない間だけ
+     disabled にする（履歴の有無で hidden にすると「ボタン自体がない」ように見えるため） */
+  var inMatch = (G.phase === "pick" || G.phase === "place") && seat !== null && G.outSeats.indexOf(seat) < 0;
+  $("btn-claim").hidden = !inMatch;
+  $("btn-undo").hidden = !inMatch;
+  $("btn-undo").disabled = !(Array.isArray(G.history) && G.history.length > 0);
+  $("btn-abort").hidden = !(G.phase === "pick" || G.phase === "place");
+  $("btn-lobby2").hidden = G.phase !== "finished";
+  document.querySelector(".panel-wrap").classList.toggle("game-on", G.phase !== "lobby");
 
   if (G.phase === "lobby"){
     $("join-form").hidden = seat !== null;
@@ -1037,17 +1673,15 @@ function render(){
       wn.hidden = false;
       wn.textContent = seat === null ? "見学中…入室は対戦が終わってからね" : "相手の番だよ。盤はドラッグで回せるよ";
     } else wn.hidden = true;
-    $("btn-abort").hidden = false;
-    document.querySelector(".claim-row").style.display = seat === null ? "none" : "";
   }
   if (G.phase === "finished"){
     $("result-text").textContent =
       G.draw ? "引き分け！"
-      : (seat !== null && G.winner === seat ? "あなたの勝ち！ ^o^" : nameOf(G.winner) + " の勝ち！") +
+      : (seat !== null && G.winner === seat ? "あなたの勝ち！" : nameOf(G.winner) + " の勝ち！") +
         (!G.draw && G.endReason === "claim" && G.winAttr ? " 「" + G.winAttr + "」がそろったよ" : "") +
+        (!G.draw && G.endReason === "last-standing" ? " 最後まで残ったよ" : "") +
         (!G.draw && G.endReason === "false-claim" ? " そろってないのに「クアルト！」と言った方の負けだよ" : "");
     $("btn-rematch").hidden = false;
-    $("btn-lobby2").hidden = false;
   }
   var logHtml = "";
   if (!G.log.length) logHtml = '<li class="log-empty">まだログはないよ</li>';
@@ -1056,7 +1690,85 @@ function render(){
 
   /* ロビーでは実物のセットアップ同様、16種のコマを盤の脇に並べて見せる（タップで選べるのは対戦中だけ） */
   var displayPool = G.phase === "lobby" ? [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15] : G.pool;
-  Board3D.setState(G.board, displayPool, G.hand, G.winLine, isMyPick && !busy, isMyPlace && !busy);
+  Board3D.setState(G.board, displayPool, G.hand, G.winLine, isMyPick && !busy, isMyPlace && !busy, allSpecs());
+  renderModeUI();
+  renderGenreList();
+}
+
+/* ================= 対戦モード選択UI ================= */
+function renderModeUI(){
+  ["classic","new","random","custom"].forEach(function(m){
+    var btn = $("mode-" + m);
+    if (btn){
+      btn.classList.toggle("selected", uiMode === m);
+      btn.setAttribute("aria-pressed", String(uiMode === m));
+    }
+  });
+  $("mode-note").textContent =
+    uiMode === "classic" ? "高さ・色（ハニー／茶色）・形（丸／四角）・穴の、いつもの定番クアルトだよ（模様・透明・光・震えの新ジャンルは一切出ないよ）"
+    : uiMode === "new" ? "普通のクアルトの4ジャンルに、新ジャンル（模様・透明・光・震え）から1つがランダムで加わる、計5ジャンルだよ"
+    : uiMode === "custom" ? "出るジャンルを4〜8つ自分で選べるよ。ジャンルが多いほどコマの特徴が増えるよ（コマは16個のまま）。選ばなかったジャンルは全部同じ特徴に統一されるよ"
+    : "8ジャンルから4つ・各2種類が全部ランダムで選ばれるよ";
+  $("custom-area").hidden = uiMode !== "custom";
+  var chips = $("genre-row").children;
+  for (var i=0;i<chips.length;i++){
+    var key = chips[i].getAttribute("data-genre");
+    var on = uiCustomSel.indexOf(key) >= 0;
+    chips[i].classList.toggle("selected", on);
+    chips[i].setAttribute("aria-pressed", String(on));
+  }
+  var cnt = $("custom-count");
+  var selOk = uiCustomSel.length >= 4 && uiCustomSel.length <= 8;
+  cnt.textContent = "選択中：" + uiCustomSel.length + "ジャンル" + (selOk ? "" : "（4〜8ジャンル選んでね）");
+  cnt.className = "custom-count" + (selOk ? "" : " warn");
+  var canStartCustom = uiMode !== "custom" || selOk;
+  $("btn-cpu").disabled = !canStartCustom || G.players.filter(function(p){ return !p.isCpu; }).length < 1;
+  $("btn-2p").disabled = !canStartCustom || G.players.filter(function(p){ return !p.isCpu; }).length < 2;
+}
+function buildGenreChips(){
+  var row = $("genre-row");
+  row.innerHTML = "";
+  GENRE_DEFS.forEach(function(def){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "genre-chip";
+    b.textContent = def.name;
+    b.setAttribute("data-genre", def.key);
+    b.addEventListener("click", function(){
+      var idx = uiCustomSel.indexOf(def.key);
+      if (idx >= 0) uiCustomSel.splice(idx, 1);
+      else uiCustomSel.push(def.key);
+      render();
+    });
+    row.appendChild(b);
+  });
+  ["classic","new","random","custom"].forEach(function(m){
+    $("mode-" + m).addEventListener("click", function(){ uiMode = m; render(); });
+  });
+}
+
+/* ================= ジャンル一覧（全ジャンル・全種類の確認用） ================= */
+function renderGenreList(){
+  var box = $("genre-box");
+  if (box.hidden) return;
+  var inGame = G.phase !== "lobby";
+  var cfg = currentConfig();
+  var totalOpts = GENRE_DEFS.reduce(function(n, d){ return n + d.options.length; }, 0);
+  $("genre-note").textContent = "全部で " + GENRE_DEFS.length + " ジャンル・" + totalOpts + " 種類あるよ。" +
+    (inGame ? "今回の対戦で出ているジャンルには「今回出る」マーク、出ている種類には色が付いてるよ。"
+            : "対戦が始まると、今回出ているジャンルと種類に色が付くよ。");
+  var html = "";
+  GENRE_DEFS.forEach(function(def){
+    var selected = inGame && cfg.sel.indexOf(def.key) >= 0;
+    html += "<li><div class=\"genre-head\"><span>" + escapeHtml(def.name) + "（" + def.options.length + "種類）</span>" +
+      (selected ? "<span class=\"genre-tag\">今回出る</span>" : "") + "</div><div class=\"genre-opts\">";
+    def.options.forEach(function(opt){
+      var inPlay = selected && cfg.picks[def.key].indexOf(opt.id) >= 0;
+      html += "<span class=\"opt-chip" + (inPlay ? " in-play" : "") + "\">" + escapeHtml(opt.label) + "</span>";
+    });
+    html += "</div></li>";
+  });
+  $("genre-list").innerHTML = html;
 }
 
 /* ================= UI配線 ================= */
@@ -1064,10 +1776,19 @@ $("join-form").addEventListener("submit", function(e){ e.preventDefault(); doJoi
 $("btn-leave").addEventListener("click", doLeave);
 $("btn-cpu").addEventListener("click", function(){ doStart(true); });
 $("btn-2p").addEventListener("click", function(){ doStart(false); });
-$("btn-rematch").addEventListener("click", function(){ doStart(G.vsCpu); });
+$("btn-rematch").addEventListener("click", function(){ doStart(G.vsCpu, G.mode, G.customSel); });
 $("btn-claim").addEventListener("click", doClaim);
+$("btn-undo").addEventListener("click", doUndo);
 $("btn-abort").addEventListener("click", doBackToLobby);
 $("btn-lobby2").addEventListener("click", doBackToLobby);
+$("btn-genres").addEventListener("click", function(){
+  var box = $("genre-box"), open = box.hidden;
+  box.hidden = !open; $("btn-genres").setAttribute("aria-expanded", String(open));
+  if (open) renderGenreList();
+});
+$("btn-genres-close").addEventListener("click", function(){
+  $("genre-box").hidden = true; $("btn-genres").setAttribute("aria-expanded", "false");
+});
 $("btn-rules").addEventListener("click", function(){
   var box = $("rules-box"), open = box.hidden;
   box.hidden = !open; $("btn-rules").setAttribute("aria-expanded", String(open));
@@ -1107,6 +1828,7 @@ window.addEventListener("pagehide", function(){
 /* ================= 起動 ================= */
 $("btn-sound").textContent = soundOn ? "音ON" : "音OFF";
 $("btn-vib").textContent = vibOn ? "バイブON" : "バイブOFF";
+buildGenreChips();
 Board3D.init($("gl"), $("gl-error"), {
   onPick: function(id){ doPick(id); },
   onPlace: function(cell){ doPlace(cell); }
