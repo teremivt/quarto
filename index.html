@@ -304,7 +304,7 @@ button:disabled{ opacity:.4; cursor:default; }
     <button type="button" id="btn-claim" hidden>クアルト！</button>
   </div>
   <p id="rotate-hint">端末を横にするか、右上の「全画面」ボタンで大きく遊べるよ</p>
-  <p id="footer">テレみゲームアリーナ｜<a href="https://teremivt.github.io/" target="_blank" rel="noreferrer">https://teremivt.github.io/</a></p>
+  <p id="footer">テレみゲームアリーナ｜<a href="https://teremivt.github.io/" target="_blank" rel="noreferrer">https://teremivt.github.io/</a><br>最終更新：12月31日 3:31</p>
 </div>
 <script>
 "use strict";
@@ -1499,10 +1499,13 @@ var Board3D = (function(){
           wantKey.set(pid, "b" + cell);
           cellOf.set(pid, cell);
         });
-        view.pool.forEach(function(pid, i){
-          var pp = poolPos(i);
+        view.pool.forEach(function(pid){
+          /* コマの並びは固定: 位置はプールの並び順ではなくコマ自身の
+             番号で決める。取られたコマは空きになるだけで、残りの
+             コマは並び変えない (本人の指示)。 */
+          var pp = poolPos(pid);
           want.set(pid, targetFor(pid, pp[0], -0.26, pp[1]));
-          wantKey.set(pid, "p" + i);
+          wantKey.set(pid, "p" + pid);
         });
         if (handActive){
           want.set(view.hand, targetFor(view.hand, 0, 2.35 + Math.sin(t * 2) * 0.12, 0));
